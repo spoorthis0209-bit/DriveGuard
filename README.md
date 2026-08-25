@@ -26,7 +26,7 @@ The system combines **Machine Learning, Computer Vision, and real-time monitorin
 * Computer Vision
 * Machine Learning
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 DriveGuard/
