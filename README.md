@@ -1,4 +1,4 @@
-# DriveGuard 🚗🛡️
+# DriveGuard 
 
 ### AI-Based Driver Impairment Detection System
 
@@ -6,16 +6,16 @@ DriveGuard is an AI-based driver safety system designed to detect potential driv
 
 The system combines **Machine Learning, Computer Vision, and real-time monitoring** to identify possible alcohol and drug impairment and provide alerts.
 
-## 🚀 Features
+##  Features
 
-* 🍺 **Alcohol Impairment Detection** using a trained Machine Learning model
-* 👁️ **Drug Impairment Detection** using pupil analysis
-* 🧠 **Memory Pattern Game** for cognitive-response testing
-* 🔊 **Voice Alerts** for driver warnings
-* 🎥 **Real-time Camera Processing**
-* 🤖 Computer Vision and Machine Learning based detection
+*  Alcohol Impairment Detection** using a trained Machine Learning model
+*  Drug Impairment Detection** using pupil analysis
+*  Memory Pattern Game** for cognitive-response testing
+*  Voice Alerts** for driver warnings
+*  Real-time Camera Processing**
+*  Computer Vision and Machine Learning based detection
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 * Python
 * OpenCV
@@ -41,7 +41,7 @@ DriveGuard/
 └── README.md
 ```
 
-## ⚙️ How It Works
+##  How It Works
 
 DriveGuard uses a combination of AI-based detection techniques:
 
@@ -52,7 +52,7 @@ DriveGuard uses a combination of AI-based detection techniques:
 5. If potential impairment is detected, the system provides an alert.
 6. The interlock component can be used as part of the safety mechanism.
 
-## ▶️ Installation
+##  Installation
 
 Clone the repository:
 
@@ -72,7 +72,7 @@ Install the required Python libraries:
 pip install opencv-python mediapipe scikit-learn numpy joblib
 ```
 
-## ▶️ Running the Project
+## Running the Project
 
 Run the main application:
 
@@ -82,11 +82,11 @@ python driveguard.py
 
 Other components can be run individually depending on the required functionality.
 
-## 🎯 Objective
+##  Objective
 
 The objective of DriveGuard is to explore how **Artificial Intelligence and Computer Vision can be used to improve road safety** by identifying signs of driver impairment in real time.
 
-## 🔮 Future Improvements
+##  Future Improvements
 
 * Improve model accuracy with a larger and more diverse dataset
 * Add additional driver-monitoring features
@@ -96,9 +96,6 @@ The objective of DriveGuard is to explore how **Artificial Intelligence and Comp
 * Connect the system with vehicle safety/interlock mechanisms
 * Deploy the system on an embedded or in-vehicle platform
 
-## ⚠️ Disclaimer
-
-DriveGuard is an academic/experimental project intended for research and educational purposes. It should not be considered a certified medical, legal, or automotive safety system.
 
 ## 👩‍💻 Author
 
