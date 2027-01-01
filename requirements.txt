@@ -1,7 +1,8 @@
-opencv-python
-mediapipe
-scikit-learn
-numpy
+# Tested together on Python 3.11. Python 3.9 to 3.12 should work.
+mediapipe==0.10.21
+opencv-python==4.11.0.86
+scikit-learn==1.6.1   # the version drunk_model.joblib was trained with
 joblib
+numpy<2
 pyttsx3
 flask

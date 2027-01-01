@@ -1,119 +1,78 @@
-# DriveGuard 
+# DriveGuard (Drivora): Driver Impairment Check
 
-### AI-Based Driver Impairment Detection System
+A webcam looks at a driver's face for 12 seconds and checks for signs of alcohol, drugs or tiredness. If it finds any, a short game measures how strong the impairment seems.
 
-DriveGuard is an AI-based driver safety system designed to detect potential driver impairment and help prevent unsafe driving.
+**Try it now, no install:** [spoorthis0209-bit.github.io/drivora](https://spoorthis0209-bit.github.io/drivora/) (needs a webcam; video stays on your device). The browser version's code is in the [drivora repository](https://github.com/spoorthis0209-bit/drivora).
 
-The system combines **Machine Learning, Computer Vision, and real-time monitoring** to identify possible alcohol and drug impairment and provide alerts.
+> This is a student research prototype. It is not a medical or legal test, and must not be used to decide whether someone can drive.
 
-##  Features
+## How it works
 
-*  Alcohol Impairment Detection** using a trained Machine Learning model
-*  Drug Impairment Detection** using pupil analysis
-*  Memory Pattern Game** for cognitive-response testing
-*  Voice Alerts** for driver warnings
-*  Real-time Camera Processing**
-*  Computer Vision and Machine Learning based detection
-
-##  Technologies Used
-
-* Python
-* OpenCV
-* MediaPipe
-* Scikit-learn
-* NumPy
-* Joblib
-* Computer Vision
-* Machine Learning
-
-##  Project Structure
-
-```text
-DriveGuard/
-├── app.py               web UI (Flask): form, live check, result card
-├── runner.py            runs one check for the web UI
-├── driveguard_full.py   full check: camera, then a matching game, then a verdict
-├── driveguard.py        continuous live monitor with voice alerts
-├── driveguard_ui.py     desktop UI (Tkinter)
-├── drug_check.py        pupil screening on its own
-├── interlock.py         interlock prototype
-├── pattern_game.py      memory pattern game
-├── testcam.py           webcam test
-├── drunk_model.joblib   trained classifier
-├── drunk_model_BIASED_BACKUP.joblib   earlier model, kept for comparison only
-└── requirements.txt
+```mermaid
+flowchart LR
+ A[Webcam] --> B[MediaPipe: 478 face points]
+ B --> C[Alcohol: trained classifier]
+ B --> D[Drugs: change in pupil size]
+ B --> E[Tiredness: closed eyes, yawning]
+ C --> F{Anything found?}
+ D --> F
+ E --> F
+ F -->|No| G[OK to drive]
+ F -->|Yes| H[Matching game, if any]
+ H --> I[Not fit to drive]
 ```
 
-##  How It Works
+| Check | Method | Game if found |
+|---|---|---|
+| Alcohol | Logistic Regression on the positions of 478 face points | Tap the circles quickly |
+| Drugs, pupils smaller | Pupil size below 60% of the driver's starting size | Repeat a pattern |
+| Drugs, pupils larger | Pupil size above 140% of the driver's starting size | Repeat a number |
+| Tiredness | Eyes closed in most frames (EAR, PERCLOS) or a long yawn (MAR) | None |
 
-DriveGuard uses a combination of AI-based detection techniques:
+Only the alcohol check is a trained model. The other two are measurements with fixed limits.
 
-1. The camera captures real-time information from the driver.
-2. The trained ML model analyzes information related to alcohol impairment.
-3. Computer vision techniques are used to analyze the driver's eyes and pupil behavior.
-4. A cognitive memory-pattern game can be used as an additional impairment check.
-5. If potential impairment is detected, the system provides an alert.
-6. The interlock component can be used as part of the safety mechanism.
+## Run it on your computer
 
-##  Installation
-
-Clone the repository:
+You need a webcam and Python 3.9 to 3.12.
 
 ```bash
 git clone https://github.com/spoorthis0209-bit/DriveGuard.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd DriveGuard
-```
-
-Install the required Python libraries:
-
-```bash
+python3 -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-## Running the Project
-
-Web version, then open http://127.0.0.1:5000:
-
-```bash
 python app.py
 ```
 
-Live camera monitor:
+Open http://127.0.0.1:5000, enter a name and email, and start the check. The face model downloads once, on the first run. Results are saved only on your computer, in `results.csv`.
 
-```bash
-python driveguard.py
-```
+To run the tests, which need no camera: `python -m unittest -v`
 
-Other components can be run individually depending on the required functionality.
+## Read the code
 
-## Model and limits
+Start with `driveguard_full.py`. It holds the whole process in order: features, camera check, games, verdict.
 
-* `drunk_model.joblib` is a scikit-learn pipeline (StandardScaler + Logistic Regression) on normalized MediaPipe face landmarks.
-* Drowsiness uses eye closure (EAR / PERCLOS) and yawning (MAR). Drug screening is a pupil-size rule, not a trained model.
-* This is a research prototype. It is not a medical or legal test of impairment.
-* Checks are saved only on your computer, in `results.csv`, which Git ignores.
+| File | What it does |
+|---|---|
+| `driveguard_full.py` | The full check |
+| `app.py`, `runner.py` | Web page that starts a check and shows the result |
+| `driveguard.py` | Non-stop monitoring with voice warnings |
+| `driveguard_ui.py` | Desktop window instead of the web page |
+| `drug_check.py` | Pupil check on its own |
+| `interlock.py` | Idea for a car lock: start only if the check and a game are passed |
+| `pattern_game.py` | Memory game on its own |
+| `test_driveguard.py` | Tests |
+| `drunk_model.joblib` | The trained alcohol classifier |
+| `drunk_model_BIASED_BACKUP.joblib` | An earlier, biased model, not used |
 
-##  Objective
+## Limits
 
-The objective of DriveGuard is to explore how **Artificial Intelligence and Computer Vision can be used to improve road safety** by identifying signs of driver impairment in real time.
+- The training notebook is not in this repository yet.
+- Lighting, glasses, camera quality and individual faces can change the result.
+- Pupils also react to light, so the drug check can be wrong.
 
-##  Future Improvements
+## Built with
 
-* Improve model accuracy with a larger and more diverse dataset
-* Add additional driver-monitoring features
-* Improve real-time performance
-* Integrate additional impairment detection methods
-* Connect the system with vehicle safety/interlock mechanisms
-* Deploy the system on an embedded or in-vehicle platform
+Python, MediaPipe, OpenCV, scikit-learn, Flask, pyttsx3
 
-
-## 👩‍💻 Author
-
-**Spoorthi S**
-
-GitHub: [@spoorthis0209-bit](https://github.com/spoorthis0209-bit)
+**Author:** Spoorthi Srinivas Murthy

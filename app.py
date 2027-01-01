@@ -1,4 +1,5 @@
 """Drivora web UI - professional styling. Form -> launch check -> in-browser result card."""
+
 import csv, os, re, json, datetime, subprocess, sys
 from flask import Flask, request, render_template_string, redirect, url_for
 
@@ -80,11 +81,19 @@ fill="rgba(59,130,246,.14)" stroke="#3b82f6" stroke-width="1.5" stroke-linejoin=
 CHECK = """<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>"""
 CROSS = """<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></svg>"""
 
+
 def shell(inner):
-    return ("<!doctype html><html lang='en'><head><title>Drivora</title>" + HEAD +
-            "</head><body><div class='wrap'>" +
-            "<div class='brandrow'>" + SHIELD + "<h1>Drivora</h1></div>" + inner +
-            "</div></body></html>")
+    return (
+        "<!doctype html><html lang='en'><head><title>Drivora</title>"
+        + HEAD
+        + "</head><body><div class='wrap'>"
+        + "<div class='brandrow'>"
+        + SHIELD
+        + "<h1>Drivora</h1></div>"
+        + inner
+        + "</div></body></html>"
+    )
+
 
 PAGE = shell("""
   <div class="tag">AI Driver Fitness Check</div>
@@ -101,8 +110,13 @@ PAGE = shell("""
   <div class="note">A camera window opens after you start. Sit still for 3 seconds to calibrate.</div>
 """)
 
-PROGRESS = ("<!doctype html><html lang='en'><head><title>Drivora</title><meta http-equiv='refresh' content='3'>" + HEAD +
-  "</head><body><div class='wrap'><div class='brandrow'>" + SHIELD + "<h1>Drivora</h1></div>" + """
+PROGRESS = (
+    "<!doctype html><html lang='en'><head><title>Drivora</title><meta http-equiv='refresh' content='3'>"
+    + HEAD
+    + "</head><body><div class='wrap'><div class='brandrow'>"
+    + SHIELD
+    + "<h1>Drivora</h1></div>"
+    + """
   <div class="tag">Check in progress</div>
   <div class="card">
     <div class="spin"></div>
@@ -110,12 +124,16 @@ PROGRESS = ("<!doctype html><html lang='en'><head><title>Drivora</title><meta ht
       Please look at the <b style="color:var(--text)">camera window</b>.<br>Sit still to calibrate, then complete the task.
     </div>
     <div class="note">This page updates automatically when the result is ready.</div>
-  </div></div></body></html>""")
+  </div></div></body></html>"""
+)
 
-RESULT = shell("""
+RESULT = shell(
+    """
   <div class="tag">Result &middot; {{r.name}}</div>
   <div class="card">
-    <div class="badge {{'ok' if ok else 'bad'}}">""" + "{{ check|safe if ok else cross|safe }}" + """</div>
+    <div class="badge {{'ok' if ok else 'bad'}}">"""
+    + "{{ check|safe if ok else cross|safe }}"
+    + """</div>
     <div class="verdict {{'ok' if ok else 'bad'}}">{{r.verdict}}</div>
     <div class="vsub">{{'No impairment detected' if ok else 'Impairment detected'}}</div>
     <div class="rows">
@@ -127,19 +145,26 @@ RESULT = shell("""
     <a class="btn secondary" href="/">New check</a>
   </div>
   <div class="note">Record saved to results.csv</div>
-""")
+"""
+)
+
 
 def valid_email(e):
+    """Basic check that the text looks like an email address."""
     return bool(re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", (e or "").strip()))
+
 
 @app.route("/")
 def home():
+    """Show the start form."""
     return render_template_string(PAGE, msg=None, err=False)
+
 
 @app.route("/start", methods=["POST"])
 def start():
-    name = request.form.get("name","").strip()
-    email = request.form.get("email","").strip()
+    """Check the form, then start the camera check in a separate process."""
+    name = request.form.get("name", "").strip()
+    email = request.form.get("email", "").strip()
     if not name or not valid_email(email):
         return render_template_string(PAGE, msg="Please enter a name and a valid email address.", err=True)
     if os.path.exists(RESULT_FILE):
@@ -147,14 +172,17 @@ def start():
     subprocess.Popen([sys.executable, "runner.py", name, email])
     return redirect(url_for("result"))
 
+
 @app.route("/result")
 def result():
+    """Show the result, or a progress page while the check is still running."""
     if os.path.exists(RESULT_FILE):
         with open(RESULT_FILE) as f:
             r = json.load(f)
         ok = r.get("verdict") == "OK TO DRIVE"
         return render_template_string(RESULT, r=r, ok=ok, check=CHECK, cross=CROSS)
     return render_template_string(PROGRESS)
+
 
 if __name__ == "__main__":
     print("Drivora web UI running. Open http://127.0.0.1:5000 in your browser.")
