@@ -48,6 +48,16 @@ Open http://127.0.0.1:5000, enter a name and email, and start the check. The fac
 
 To run the tests, which need no camera: `python -m unittest test_driveguard -v`
 
+## Train the alcohol model yourself
+
+Put photos in `data/sober/` and `data/drunk/`, at least 10 usable faces in each, then run:
+
+```bash
+python train_model.py --data data
+```
+
+It finds the face in each photo, compares four classifiers, tests the best one on photos it has not seen, and saves the model. The script is a clean rewrite of the original Google Colab training method.
+
 ## Read the code
 
 Start with `driveguard_full.py`. It holds the whole process in order: features, camera check, games, verdict.
@@ -62,12 +72,14 @@ Start with `driveguard_full.py`. It holds the whole process in order: features, 
 | `interlock.py` | Idea for a car lock: start only if the check and a game are passed |
 | `pattern_game.py` | Memory game on its own |
 | `test_driveguard.py` | Tests |
+| `train_model.py` | Trains the alcohol classifier from photos |
 | `drunk_model.joblib` | The trained alcohol classifier |
 | `drunk_model_BIASED_BACKUP.joblib` | An earlier, biased model, not used |
 
 ## Limits
 
-- The training notebook is not in this repository yet.
+- The training photos are not included, so the original accuracy cannot be repeated from this repository alone.
+- If the sober and drunk photos come from different sources, a model can learn the difference between the sources instead of signs of alcohol.
 - Lighting, glasses, camera quality and individual faces can change the result.
 - Pupils also react to light, so the drug check can be wrong.
 

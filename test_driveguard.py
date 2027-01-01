@@ -1,4 +1,5 @@
 """Tests for the parts that do not need a camera. Run: python -m unittest test_driveguard -v"""
+
 import unittest
 from types import SimpleNamespace
 
@@ -8,6 +9,7 @@ import numpy as np
 
 import app
 import driveguard_full as dg
+import train_model
 
 
 def face(scale=1.0, shift=0.0):
@@ -44,6 +46,20 @@ class Model(unittest.TestCase):
         features = dg.feats(face())
         self.assertEqual(model.n_features_in_, len(features))
         self.assertAlmostEqual(model.predict_proba([features])[0].sum(), 1.0)
+
+
+class Training(unittest.TestCase):
+    def test_learns_a_clear_difference(self):
+        rng = np.random.default_rng(0)
+        labels = np.repeat([0, 1], 40)
+        features = rng.normal(size=(80, 956)) + labels[:, None] * 1.5
+        _, model = train_model.train(features, labels)
+        self.assertGreater(model.score(features, labels), 0.9)
+        self.assertEqual(list(model.classes_), [0, 1])
+
+    def test_too_few_photos_is_refused(self):
+        with self.assertRaises(ValueError):
+            train_model.train(np.zeros((6, 956)), np.array([0, 0, 0, 1, 1, 1]))
 
 
 class WebApp(unittest.TestCase):
