@@ -63,7 +63,7 @@ def load_photos(folder):
                     labels.append(label)
                     used += 1
             print(f"{name}: a face was found in {used} of {len(photos)} photos")
-    return np.array(features), np.array(labels)
+    return np.array(features), np.array(labels, dtype=int)
 
 
 def candidates():
