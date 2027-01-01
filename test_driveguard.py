@@ -1,4 +1,4 @@
-"""Tests for the parts that do not need a camera. Run: python -m unittest -v"""
+"""Tests for the parts that do not need a camera. Run: python -m unittest test_driveguard -v"""
 import unittest
 from types import SimpleNamespace
 

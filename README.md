@@ -46,7 +46,7 @@ python app.py
 
 Open http://127.0.0.1:5000, enter a name and email, and start the check. The face model downloads once, on the first run. Results are saved only on your computer, in `results.csv`.
 
-To run the tests, which need no camera: `python -m unittest -v`
+To run the tests, which need no camera: `python -m unittest test_driveguard -v`
 
 ## Read the code
 
