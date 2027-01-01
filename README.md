@@ -30,15 +30,18 @@ The system combines **Machine Learning, Computer Vision, and real-time monitorin
 
 ```text
 DriveGuard/
-│
-├── driveguard.py
-├── drunk_model.joblib
-├── drunk_model_BIASED_BACKUP.joblib
-├── interlock.py
-├── pattern_game.py
-├── testcam.py
-├── .gitignore
-└── README.md
+├── app.py               web UI (Flask): form, live check, result card
+├── runner.py            runs one check for the web UI
+├── driveguard_full.py   full check: camera, then a matching game, then a verdict
+├── driveguard.py        continuous live monitor with voice alerts
+├── driveguard_ui.py     desktop UI (Tkinter)
+├── drug_check.py        pupil screening on its own
+├── interlock.py         interlock prototype
+├── pattern_game.py      memory pattern game
+├── testcam.py           webcam test
+├── drunk_model.joblib   trained classifier
+├── drunk_model_BIASED_BACKUP.joblib   earlier model, kept for comparison only
+└── requirements.txt
 ```
 
 ##  How It Works
@@ -69,18 +72,31 @@ cd DriveGuard
 Install the required Python libraries:
 
 ```bash
-pip install opencv-python mediapipe scikit-learn numpy joblib
+pip install -r requirements.txt
 ```
 
 ## Running the Project
 
-Run the main application:
+Web version, then open http://127.0.0.1:5000:
+
+```bash
+python app.py
+```
+
+Live camera monitor:
 
 ```bash
 python driveguard.py
 ```
 
 Other components can be run individually depending on the required functionality.
+
+## Model and limits
+
+* `drunk_model.joblib` is a scikit-learn pipeline (StandardScaler + Logistic Regression) on normalized MediaPipe face landmarks.
+* Drowsiness uses eye closure (EAR / PERCLOS) and yawning (MAR). Drug screening is a pupil-size rule, not a trained model.
+* This is a research prototype. It is not a medical or legal test of impairment.
+* Checks are saved only on your computer, in `results.csv`, which Git ignores.
 
 ##  Objective
 
@@ -92,7 +108,6 @@ The objective of DriveGuard is to explore how **Artificial Intelligence and Comp
 * Add additional driver-monitoring features
 * Improve real-time performance
 * Integrate additional impairment detection methods
-* Develop a graphical user interface
 * Connect the system with vehicle safety/interlock mechanisms
 * Deploy the system on an embedded or in-vehicle platform
 
